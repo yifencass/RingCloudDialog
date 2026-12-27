@@ -4,6 +4,7 @@
 
 - [首页](Home.md)
 - [快速开始](Getting-Started.md)
+- [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md)
 
 **创作手册**
 

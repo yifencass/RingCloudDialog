@@ -15,7 +15,7 @@
 
 > 本项目是社区衍生分支，并非 VNDialog 官方发布。原作者的署名与 MIT 许可声明已完整保留。
 
-> **文档入口**：[Wiki 首页](docs/wiki/Home.md) · [快速开始](docs/wiki/Getting-Started.md) · [数据包 JSON 参考](docs/wiki/Dialog-JSON.md) · [KubeJS 脚本对话](docs/wiki/KubeJS-Scripting.md) · [配置](docs/wiki/Configuration.md) · [命令](docs/wiki/Commands.md) · [常见问题与排错](docs/wiki/FAQ-and-Troubleshooting.md)
+> **文档入口**：[Wiki 首页](docs/wiki/Home.md) · [快速开始](docs/wiki/Getting-Started.md) · [数据包 JSON 参考](docs/wiki/Dialog-JSON.md) · [KubeJS 新手教程](docs/wiki/KubeJS-Beginner-Tutorial.md) · [KubeJS 脚本对话](docs/wiki/KubeJS-Scripting.md) · [配置](docs/wiki/Configuration.md) · [命令](docs/wiki/Commands.md) · [常见问题与排错](docs/wiki/FAQ-and-Troubleshooting.md)
 
 ---
 
@@ -205,7 +205,7 @@ RingCloudDialog 为 KubeJS 2101 提供**仅限服务器脚本**的事件组 `Dia
 
 > KubeJS 是可选前置。构建时仅 `compileOnly` 引用 KubeJS 与 Rhino，发布的模组 jar 不包含它们，也不会在模组元数据中声明对 KubeJS 的必需依赖；不安装 KubeJS 时，普通 JSON 对话照常工作。
 
-> 本节是快速示例与速查。完整的方法签名、默认值、文本写法、资源路径、执行时机、热重载与排错说明请见 **[KubeJS 脚本语法指南](docs/wiki/KubeJS-Scripting.md)**；全部文档入口见 [Wiki 首页](docs/wiki/Home.md)。
+> 本节是快速示例与速查。第一次写 KubeJS 脚本可以先看 **[KubeJS 新手教程](docs/wiki/KubeJS-Beginner-Tutorial.md)**，它配套了可直接复制的 [商人示例脚本](examples/kubejs/server_scripts/beginner_merchant.js)；完整的方法签名、默认值、文本写法、资源路径、执行时机、热重载与排错说明请见 **[KubeJS 脚本语法指南](docs/wiki/KubeJS-Scripting.md)**；全部文档入口见 [Wiki 首页](docs/wiki/Home.md)。
 
 ### 最小示例
 

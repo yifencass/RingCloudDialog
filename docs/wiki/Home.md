@@ -9,6 +9,7 @@
 | 我想…… | 先读这一页 |
 | --- | --- |
 | 安装模组并让第一段对话跑起来 | [快速开始](Getting-Started.md) |
+| 第一次用 KubeJS 写对话，想跟着例子一步一步学 | [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md) |
 | 用数据包 JSON 写分支剧情、条件与命令 | [数据包 JSON 参考](Dialog-JSON.md)、[流程、条件与命令执行](Flow-and-Conditions.md) |
 | 在 KubeJS 服务端脚本中创建对话 | [KubeJS 脚本对话](KubeJS-Scripting.md) |
 | 放立绘、背景图、本地音频 | [资源与音频](Audio-and-Assets.md)、[外观与动画](Appearance-and-Animation.md) |
@@ -91,6 +92,7 @@ DialogEvents.registry(event => {
 ### 入门
 
 - [快速开始](Getting-Started.md)：安装、数据包结构、第一条 JSON 与 KubeJS 对话、资源目录。
+- [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md)：面向第一次写脚本的玩家，从第一段对话逐步做到选项、条件、图片、命令和循环生成。
 - [数据包 JSON 参考](Dialog-JSON.md)：`DialogSequence` / `DialogEntry` / `DialogOption` / `PortraitInfo` / `BackgroundImageInfo` / `DisplayItemInfo` 完整字段表。
 
 ### 创作手册

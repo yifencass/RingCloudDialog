@@ -4,7 +4,7 @@
 
 本指南说明如何通过 KubeJS **服务端脚本**中的 `DialogEvents.registry` 事件创建 RingCloudDialog（RCD）对话。内容对应当前仓库中的 `DialogEvents` Builder（RingCloudDialog `1.0.0-1.21.1`，KubeJS `2101.7.2`）。
 
-> 只想先跑起来？可直接查看 [README 的快速示例](../../README.md#kubejs-脚本对话可选) 和仓库中的 [完整示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js)，把脚本放进 `kubejs/server_scripts/` 后执行 `/reload`。
+> 第一次写脚本？建议先跟着 [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md) 一步一步做，再回来查本页的完整参数。只想先跑起来？可直接查看 [README 的快速示例](../../README.md#kubejs-脚本对话可选) 和仓库中的 [完整示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js)，把脚本放进 `kubejs/server_scripts/` 后执行 `/reload`。
 
 ## 1. 运行环境与脚本位置
 
