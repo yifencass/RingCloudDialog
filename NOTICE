@@ -1,0 +1,24 @@
+RingCloudDialog
+===============
+
+RingCloudDialog is a Minecraft 1.21.1 NeoForge dialogue mod derived from
+VNDialog by YourZi.
+
+Upstream project: https://github.com/YourZi/VNDialog
+Upstream author: YourZi (https://github.com/YourZi)
+Base for this NeoForge port: neoforge-1.21.1 branch, commit 5b615204be6bda52b2429b551af66cd8de05a789
+Features ported from: forge-1.20.1 branch, commit 9253774d7ff0dd0df757bb2579a68f661102e982
+
+Original VNDialog code and assets are Copyright (c) 2025 YourZi and are
+licensed under the MIT License. The complete upstream MIT notice is kept in
+LICENSE-VNDialog-MIT and bundled in the mod jar under META-INF/licenses.
+
+Modifications and additions for RingCloudDialog are Copyright (C) 2026
+RingCloudDialog contributors and are distributed under the GNU Lesser General
+Public License, version 3 only (LGPL-3.0-only). See LICENSE for the LGPL-3.0
+text and the GNU GPL version 3 text that it incorporates by reference.
+
+The Java package name has been changed from the upstream top.yourzi.dialog to
+top.ringcloud.dialog for this unofficial derivative. This rename does not
+alter the original authorship, copyright, or MIT license of VNDialog; YourZi
+remains the original author and is credited first on the mod information page.

@@ -1,0 +1,10 @@
+{
+  "hello": {
+    "sounds": [
+      {
+        "name": "ringclouddialog:hello",
+        "stream": true
+      }
+    ]
+  }
+}
