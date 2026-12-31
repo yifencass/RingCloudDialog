@@ -9,6 +9,7 @@
 **创作手册**
 
 - [数据包 JSON](Dialog-JSON.md)
+- [KubeJS 声明式语法（1.1.0）](KubeJS-Declarative-Syntax.md)
 - [KubeJS 脚本对话](KubeJS-Scripting.md)
 - [流程、条件与命令执行](Flow-and-Conditions.md)
 - [外观与动画](Appearance-and-Animation.md)

@@ -11,7 +11,7 @@
 | Minecraft | 1.21.1 |
 | 加载器 | NeoForge 21.1 系列（仓库构建基线为 21.1.268） |
 | Java | 21 |
-| RingCloudDialog | 把构建得到的 `RingCloudDialog-1.0.0-1.21.1.jar` 放进客户端与服务端的 `mods/` |
+| RingCloudDialog | 把构建得到的 `RingCloudDialog-1.1.0-1.21.1.jar` 放进客户端与服务端的 `mods/` |
 | KubeJS | **可选**；只有用 `DialogEvents` 脚本创建对话时才需要安装 |
 
 联机时客户端与服务端需要安装同版本的 RingCloudDialog。首次启动会在配置目录生成 `ringclouddialog-common.toml`，并在游戏目录下创建 `RCDialog/` 文件夹。
@@ -128,17 +128,20 @@ rcd_first_dialog/
 
 ```js
 DialogEvents.registry(event => {
-  const dialog = event.create('kjs_minimal')
-    .title('最小脚本对话')
-    .allowClose();
-
-  dialog.addEntry('hello')
-    .speaker('RCD')
-    .text('你好，@i。这段对话由 KubeJS 服务端脚本创建。');
-
-  dialog.addEntry('bye')
-    .text('再见。')
-    .endDialog();
+  event.create('kjs_minimal', 'hello', {
+    title: '最小脚本对话',
+    allowClose: true,
+    entries: {
+      hello: {
+        speaker: 'RCD',
+        text: '你好，@i。这段对话由 KubeJS 服务端脚本创建。'
+      },
+      bye: {
+        text: '再见。',
+        endDialog: true
+      }
+    }
+  });
 });
 ```
 
@@ -149,7 +152,7 @@ DialogEvents.registry(event => {
 /dialog show "kjs_minimal"
 ```
 
-脚本执行成功时，服务端日志会出现 `Registered 1 KubeJS dialog(s) from DialogEvents.`。`DialogEvents` 只存在于服务端脚本作用域，放进 `startup_scripts` 或 `client_scripts` 会提示未定义。完整 Builder API 见 [KubeJS 脚本对话](KubeJS-Scripting.md)。
+脚本执行成功时，服务端日志会出现 `Registered 1 KubeJS dialog(s) from DialogEvents.`。`DialogEvents` 只存在于服务端脚本作用域，放进 `startup_scripts` 或 `client_scripts` 会提示未定义。上面是 **1.1.0 新增的声明式语法**，完整字段表见 [KubeJS 声明式语法](KubeJS-Declarative-Syntax.md)；1.0.0 的链式 Builder 仍完整兼容，见 [KubeJS 脚本对话](KubeJS-Scripting.md)。
 
 ## 5. 放一张立绘或一段音频
 

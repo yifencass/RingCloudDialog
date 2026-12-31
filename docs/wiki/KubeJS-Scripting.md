@@ -2,9 +2,11 @@
 
 [← Wiki 首页](Home.md) · [数据包 JSON](Dialog-JSON.md) · [排错手册](FAQ-and-Troubleshooting.md)
 
-本指南说明如何通过 KubeJS **服务端脚本**中的 `DialogEvents.registry` 事件创建 RingCloudDialog（RCD）对话。内容对应当前仓库中的 `DialogEvents` Builder（RingCloudDialog `1.0.0-1.21.1`，KubeJS `2101.7.2`）。
+本指南说明如何通过 KubeJS **服务端脚本**中的 `DialogEvents.registry` 事件创建 RingCloudDialog（RCD）对话。内容对应当前仓库中的 `DialogEvents`（RingCloudDialog `1.1.0-1.21.1`，KubeJS `2101.7.2`）。
 
-> 第一次写脚本？建议先跟着 [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md) 一步一步做，再回来查本页的完整参数。只想先跑起来？可直接查看 [README 的快速示例](../../README.md#kubejs-脚本对话可选) 和仓库中的 [完整示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js)，把脚本放进 `kubejs/server_scripts/` 后执行 `/reload`。
+> **1.1.0 新语法（推荐）**：`event.create(对话ID, 起始条目ID, { entries: { ... } })` 已可用，用更直观的嵌套对象描述整个对话。完整字段表、简写与示例见 **[KubeJS 声明式语法（1.1.0）](KubeJS-Declarative-Syntax.md)**。**本页第 2 节起记录的 1.0.0 链式 Builder 仍完整兼容**，可以继续使用，也可以和新语法混用。
+
+> 第一次写脚本？建议先跟着 [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md) 一步一步做，再回来查本页的完整参数。只想先跑起来？可直接查看 [README 的快速示例](../../README.md#kubejs-脚本对话可选)、1.1.0 声明式 [完整示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js) 或 1.0.0 Builder [兼容示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_legacy_builder.js)，把脚本放进 `kubejs/server_scripts/` 后执行 `/reload`。
 
 ## 1. 运行环境与脚本位置
 
@@ -18,7 +20,7 @@
 <游戏目录>/
 └─ kubejs/
    └─ server_scripts/
-      └─ ringclouddialog_dialogs.js
+      └─ ringclouddialog_legacy_builder.js
 ```
 
 开发环境中的游戏目录是 `run/`，因此路径为 `run/kubejs/server_scripts/`。修改脚本后执行 `/reload` 重新运行服务端脚本；如果对话出现在 `/dialog list` 中，就可以用 `/dialog show <对话ID>` 打开。
@@ -364,5 +366,6 @@ greet.option(Text.aqua('继续'), 'next_entry');
 
 - [Wiki 首页](Home.md) · [快速开始](Getting-Started.md) · [数据包 JSON 参考](Dialog-JSON.md) · [对话流程与条件](Flow-and-Conditions.md) · [排错手册](FAQ-and-Troubleshooting.md)
 - [README](../../README.md)：安装、资源目录与其他命令说明。
-- [完整示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js)。
+- [1.1.0 声明式语法](KubeJS-Declarative-Syntax.md)。
+- [1.1.0 声明式示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js) · [1.0.0 Builder 兼容示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_legacy_builder.js)。
 - Builder 实现：[DialogEvents.java](../../src/main/java/top/ringcloud/dialog/integration/kubejs/DialogEvents.java)、[DialogSequenceBuilder.java](../../src/main/java/top/ringcloud/dialog/integration/kubejs/DialogSequenceBuilder.java)、[DialogEntryBuilder.java](../../src/main/java/top/ringcloud/dialog/integration/kubejs/DialogEntryBuilder.java)、[DialogOptionBuilder.java](../../src/main/java/top/ringcloud/dialog/integration/kubejs/DialogOptionBuilder.java)。

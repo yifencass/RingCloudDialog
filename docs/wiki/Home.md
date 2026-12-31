@@ -2,7 +2,7 @@
 
 **RingCloudDialog（RCD）** 是面向 Minecraft **1.21.1 NeoForge** 的视觉小说风格对话模组。它继承自 [YourZi/VNDialog](https://github.com/YourZi/VNDialog) 的 `neoforge-1.21.1` 分支，并把 `forge-1.20.1` 分支的更多对话功能移植到新架构上。
 
-> 本文档对应当前版本 **1.0.0-1.21.1**。内容以仓库中的源码、示例与已通过的构建为准；如果是原版 VNDialog，请阅读上游文档，本文档描述的命名空间和命令均为 `ringclouddialog` / `dialog`。
+> 本文档对应当前版本 **1.1.0-1.21.1**。内容以仓库中的源码、示例与已通过的构建为准；如果是原版 VNDialog，请阅读上游文档，本文档描述的命名空间和命令均为 `ringclouddialog` / `dialog`。
 
 ## 从这里开始
 
@@ -11,7 +11,8 @@
 | 安装模组并让第一段对话跑起来 | [快速开始](Getting-Started.md) |
 | 第一次用 KubeJS 写对话，想跟着例子一步一步学 | [KubeJS 新手教程](KubeJS-Beginner-Tutorial.md) |
 | 用数据包 JSON 写分支剧情、条件与命令 | [数据包 JSON 参考](Dialog-JSON.md)、[流程、条件与命令执行](Flow-and-Conditions.md) |
-| 在 KubeJS 服务端脚本中创建对话 | [KubeJS 脚本对话](KubeJS-Scripting.md) |
+| 在 KubeJS 服务端脚本中用 1.1.0 声明式语法创建对话 | [KubeJS 声明式语法](KubeJS-Declarative-Syntax.md) |
+| 查 1.0.0 链式 Builder（仍兼容）的完整方法 | [KubeJS 脚本对话](KubeJS-Scripting.md) |
 | 放立绘、背景图、本地音频 | [资源与音频](Audio-and-Assets.md)、[外观与动画](Appearance-and-Animation.md) |
 | 查操作按键、历史记录、自动播放 | [操作与界面交互](Controls-and-History.md) |
 | 查 `/dialog` 命令、OP 权限与实体说话者 | [命令参考](Commands.md) |
@@ -22,12 +23,12 @@
 
 |  | 数据包 JSON | KubeJS 服务端脚本 |
 | --- | --- | --- |
-| 是什么 | `data/ringclouddialog/dialogs/**.json` 中的静态对话定义 | `DialogEvents.registry` 回调中用 Builder 创建对话 |
+| 是什么 | `data/ringclouddialog/dialogs/**.json` 中的静态对话定义 | `DialogEvents.registry` 回调中用 1.1.0 声明式对象（或兼容的 1.0.0 Builder）创建对话 |
 | 需要什么 | 只需 RingCloudDialog；可随数据包分发 | 服务端另装 KubeJS 2101；RCD 本身仍不强制依赖 KubeJS |
 | 适用场景 | 剧情固定、希望通过数据包覆盖或追加 | 需要按条件生成、循环生成对话，或希望用脚本组织内容 |
 | 生效方式 | `/dialog reload` 重读数据包，或重进/重载世界 | `/reload` 重跑服务端脚本并重新注册 |
 | 同一个 ID 同时存在 | 被脚本版本覆盖 | 覆盖同名数据包对话；脚本不再注册后，数据包版本恢复生效 |
-| 详细规则 | [数据包 JSON 参考](Dialog-JSON.md) | [KubeJS 脚本对话](KubeJS-Scripting.md) |
+| 详细规则 | [数据包 JSON 参考](Dialog-JSON.md) | [KubeJS 声明式语法](KubeJS-Declarative-Syntax.md) · [KubeJS 脚本对话](KubeJS-Scripting.md) |
 
 两种方式最终生成同一种 `DialogSequence` 模型，共享同一套玩家可见性过滤、网络同步、命令执行和对话界面。也就是说，学会一个页面的“流程、条件、资源、外观”规则后，另一套写法可以对照迁移。
 
@@ -72,20 +73,25 @@
 
 ```js
 DialogEvents.registry(event => {
-  const dialog = event.create('kjs_hello').title('第一段脚本对话').allowClose();
-
-  dialog.addEntry('greet')
-    .speaker('向导')
-    .text('你好，@i！这段对话由 KubeJS 服务端脚本创建。')
-    .next('bye');
-
-  dialog.addEntry('bye')
-    .text('下次见。')
-    .endDialog();
+  event.create('kjs_hello', 'greet', {
+    title: '第一段脚本对话',
+    allowClose: true,
+    entries: {
+      greet: {
+        speaker: '向导',
+        text: '你好，@i！这段对话由 KubeJS 服务端脚本创建。',
+        next: 'bye'
+      },
+      bye: {
+        text: '下次见。',
+        endDialog: true
+      }
+    }
+  });
 });
 ```
 
-用 `/dialog show "kjs_hello"` 打开。更多写法见 [KubeJS 脚本对话](KubeJS-Scripting.md)。
+用 `/dialog show "kjs_hello"` 打开。这是 1.1.0 新增的声明式写法：详见 [KubeJS 声明式语法](KubeJS-Declarative-Syntax.md)；1.0.0 的链式 Builder 仍完整兼容，见 [KubeJS 脚本对话](KubeJS-Scripting.md)。
 
 ## Wiki 导航
 
@@ -103,13 +109,14 @@ DialogEvents.registry(event => {
 - [操作与界面交互](Controls-and-History.md)：空格、鼠标点击、按住 Ctrl、ESC、自动播放、对话历史与语音重播。
 - [配置参考](Configuration.md)：全部配置键、默认值、作用范围与示例。
 - [命令参考](Commands.md)：`/dialog` 子命令、权限等级、实体说话者命令。
-- [KubeJS 脚本对话](KubeJS-Scripting.md)：`DialogEvents.registry`、Builder 完整 API、参数默认值、重载与脚本排错。
+- [KubeJS 声明式语法（1.1.0）](KubeJS-Declarative-Syntax.md)：推荐的剧本式对象写法、完整字段表、单复数与位置简写、旧语法混用。
+- [KubeJS 脚本对话](KubeJS-Scripting.md)：`DialogEvents.registry`、1.0.0 链式 Builder 完整 API、参数默认值、重载与脚本排错。
 
 ### 排错与项目信息
 
 - [常见问题与排错](FAQ-and-Troubleshooting.md)：先查这一页，再定位日志。
 - [项目 README](../../README.md)：开源协议与上游署名、构建方式、配置示例、实现备注。
-- [KubeJS 示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js)、[内置测试对话](../../src/main/resources/data/ringclouddialog/dialogs/test_dialog.json)。
+- [KubeJS 1.1.0 声明式示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js)、[KubeJS 1.0.0 Builder 兼容示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_legacy_builder.js)、[内置测试对话](../../src/main/resources/data/ringclouddialog/dialogs/test_dialog.json)。
 
 ## 约定与版本
 

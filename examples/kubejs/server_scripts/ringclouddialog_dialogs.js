@@ -1,37 +1,44 @@
-// RingCloudDialog + KubeJS example (optional).
+// RingCloudDialog 1.1.0 声明式 KubeJS 示例（推荐）。
 // Copy this file into <game directory>/kubejs/server_scripts/ and run /reload.
 // DialogEvents is available only to KubeJS server scripts.
 DialogEvents.registry(event => {
-  const welcome = event.create('kjs_welcome')
-    .title('KubeJS 欢迎对话')
-    .description('由服务端脚本注册')
-    .start('hello')
-    .allowClose();
-
-  welcome.addEntry('hello')
-    .speaker(Text.gold('RCD'))
-    .text('你好，@i！这段对话由 KubeJS 服务端脚本创建。')
-    .portrait('leaf.png', 'LEFT', 1.0, 'FADE_IN', 1.25)
-    .background('background.png', 'FILL', 'FADE_IN')
-    .audio('hello')
-    .displayItem('minecraft:diamond', 2)
-    .command('say rcd_welcome_read')
-    .next('choice');
-
-  const choice = welcome.addEntry('choice')
-    .speaker('RCD')
-    .text('要看看脚本对话的分支吗？');
-  choice.option(Text.aqua('当然'), 'accepted')
-    .command('say rcd_option_chosen');
-  choice.option('下次吧', 'declined');
-
-  welcome.addEntry('accepted')
-    .text('选项命令已执行，对话到此结束。')
-    .allowSkip()
-    .endDialog();
-
-  welcome.addEntry('declined')
-    .speaker('RCD')
-    .text('随时欢迎再来。')
-    .endDialog();
+  event.create('kjs_welcome', 'welcome', {
+    title: 'KubeJS 欢迎对话',
+    description: '由 1.1.0 声明式语法创建',
+    allowClose: true,
+    entries: {
+      welcome: {
+        speaker: Text.gold('RCD'),
+        text: '你好，@i！这段对话由 KubeJS 服务端脚本创建。',
+        next: 'choice',
+        portrait: { path: 'leaf.png', position: 'LEFT', brightness: 1.0, animation: 'FADE_IN', size: 1.25 },
+        background: { path: 'background.png', renderOption: 'FILL', animation: 'FADE_IN' },
+        audio: 'hello',
+        displayItem: ['minecraft:diamond', 2],
+        command: ['say rcd_welcome_read', 'say rcd_entry_command']
+      },
+      choice: {
+        speaker: 'RCD',
+        text: '要看看脚本对话的分支吗？',
+        options: [
+          {
+            text: Text.aqua('当然'),
+            next: 'accepted',
+            command: 'say rcd_option_chosen'
+          },
+          { text: '下次吧', next: 'declined' }
+        ]
+      },
+      accepted: {
+        text: '选项命令已执行，对话到此结束。',
+        allowSkip: true,
+        endDialog: true
+      },
+      declined: {
+        speaker: 'RCD',
+        text: '随时欢迎再来。',
+        endDialog: true
+      }
+    }
+  });
 });

@@ -11,11 +11,11 @@
 - 上游作者：**YourZi**
 - 1.21.1 基线：`neoforge-1.21.1`，提交 [`5b615204be6bda52b2429b551af66cd8de05a789`](https://github.com/YourZi/VNDialog/commit/5b615204be6bda52b2429b551af66cd8de05a789)
 - 功能移植来源：`forge-1.20.1`，提交 [`9253774d7ff0dd0df757bb2579a68f661102e982`](https://github.com/YourZi/VNDialog/commit/9253774d7ff0dd0df757bb2579a68f661102e982)
-- 当前版本：**1.0.0-1.21.1**（`mod_id` 为 `ringclouddialog`）
+- 当前版本：**1.1.0-1.21.1**（`mod_id` 为 `ringclouddialog`）
 
 > 本项目是社区衍生分支，并非 VNDialog 官方发布。原作者的署名与 MIT 许可声明已完整保留。
 
-> **文档入口**：[Wiki 首页](docs/wiki/Home.md) · [快速开始](docs/wiki/Getting-Started.md) · [数据包 JSON 参考](docs/wiki/Dialog-JSON.md) · [KubeJS 新手教程](docs/wiki/KubeJS-Beginner-Tutorial.md) · [KubeJS 脚本对话](docs/wiki/KubeJS-Scripting.md) · [配置](docs/wiki/Configuration.md) · [命令](docs/wiki/Commands.md) · [常见问题与排错](docs/wiki/FAQ-and-Troubleshooting.md)
+> **文档入口**：[Wiki 首页](docs/wiki/Home.md) · [快速开始](docs/wiki/Getting-Started.md) · [数据包 JSON 参考](docs/wiki/Dialog-JSON.md) · [KubeJS 新手教程](docs/wiki/KubeJS-Beginner-Tutorial.md) · [KubeJS 1.1.0 声明式语法](docs/wiki/KubeJS-Declarative-Syntax.md) · [KubeJS 脚本对话](docs/wiki/KubeJS-Scripting.md) · [配置](docs/wiki/Configuration.md) · [命令](docs/wiki/Commands.md) · [常见问题与排错](docs/wiki/FAQ-and-Troubleshooting.md)
 
 ---
 
@@ -43,7 +43,7 @@ Java 包名已从上游的 `top.yourzi.dialog` 迁移为 `top.ringcloud.dialog`�
 - **Minecraft**：1.21.1（模组元数据声明范围为 `[1.21.1,1.22)`）
 - **加载器**：NeoForge 21.1 系列（本仓库使用 `21.1.268` 与 ModDevGradle `2.0.150` 构建）
 - **Java**：21
-- **安装**：将构建得到的 `RingCloudDialog-1.0.0-1.21.1.jar` 放入客户端与服务端的 `mods/` 目录（联机时双方都需要安装同版本模组）。
+- **安装**：将构建得到的 `RingCloudDialog-1.1.0-1.21.1.jar` 放入客户端与服务端的 `mods/` 目录（联机时双方都需要安装同版本模组）。
 - **可选脚本集成**：KubeJS（1.21.1 NeoForge；开发时编译基线为 `2101.7.2-build.382` 与 Rhino `2101.2.7-build.81`）。只有使用脚本创建对话时才需要安装 KubeJS，模组本体不强制依赖它。
 
 首次启动后会在 `config/ringclouddialog-common.toml` 生成配置，并在游戏目录下创建 `RCDialog` 创作者资源文件夹（见下一节）。
@@ -102,7 +102,7 @@ Java 包名已从上游的 `top.yourzi.dialog` 迁移为 `top.ringcloud.dialog`�
 .\gradlew.bat build --offline --no-daemon
 ```
 
-构建产物位于 `build/libs/RingCloudDialog-1.0.0-1.21.1.jar`。`build.gradle` 中声明的仓库包括 NeoForged CDN、BMCLAPI、Maven Central、`mavenLocal()`，以及仅用于 `dev.latvian.mods` / `dev.latvian.apps`（KubeJS 与 Rhino）的 Latvian Maven 专属源，以便在不同网络环境下解析依赖。
+构建产物位于 `build/libs/RingCloudDialog-1.1.0-1.21.1.jar`。`build.gradle` 中声明的仓库包括 NeoForged CDN、BMCLAPI、Maven Central、`mavenLocal()`，以及仅用于 `dev.latvian.mods` / `dev.latvian.apps`（KubeJS 与 Rhino）的 Latvian Maven 专属源，以便在不同网络环境下解析依赖。
 
 ---
 
@@ -137,7 +137,8 @@ Java 包名已从上游的 `top.yourzi.dialog` 迁移为 `top.ringcloud.dialog`�
 - 立绘、背景图、对话框底图与对话音频可从游戏目录的 `RCDialog/` 固定子文件夹读取，找不到时回退到资源包/内置资源；对话 JSON 无需改动。
 
 ### KubeJS 服务端脚本（可选）
-- 提供 KubeJS 服务端脚本事件 `DialogEvents.registry`，可通过可读的链式 Builder 在脚本中创建完整对话（文本、立绘、背景、展示物品、音频、选项、命令、可见性条件等）。
+- 提供 KubeJS 服务端脚本事件 `DialogEvents.registry`，在脚本中创建完整对话（文本、立绘、背景、展示物品、音频、选项、命令、可见性条件等）。
+- **1.1.0 新增声明式语法**：`event.create(对话ID, 起始条目ID, { title, description, allowClose, entries: { ... } })`，像写剧本一样用嵌套对象和单复数简写描述整个对话；**1.0.0 的链式 Builder 仍完整兼容**，两种写法可混用。
 - 事件只注册到 KubeJS 的**服务端脚本**作用域；脚本对话与数据包 JSON 使用同一套模型、校验、同步和客户端界面。
 - KubeJS 与 Rhino 仅作为 `compileOnly` 编译依赖，不打包进模组 jar；不使用脚本时无需安装 KubeJS。
 
@@ -205,11 +206,61 @@ RingCloudDialog 为 KubeJS 2101 提供**仅限服务器脚本**的事件组 `Dia
 
 > KubeJS 是可选前置。构建时仅 `compileOnly` 引用 KubeJS 与 Rhino，发布的模组 jar 不包含它们，也不会在模组元数据中声明对 KubeJS 的必需依赖；不安装 KubeJS 时，普通 JSON 对话照常工作。
 
-> 本节是快速示例与速查。第一次写 KubeJS 脚本可以先看 **[KubeJS 新手教程](docs/wiki/KubeJS-Beginner-Tutorial.md)**，它配套了可直接复制的 [商人示例脚本](examples/kubejs/server_scripts/beginner_merchant.js)；完整的方法签名、默认值、文本写法、资源路径、执行时机、热重载与排错说明请见 **[KubeJS 脚本语法指南](docs/wiki/KubeJS-Scripting.md)**；全部文档入口见 [Wiki 首页](docs/wiki/Home.md)。
+> 本节是快速示例与速查。第一次写 KubeJS 脚本可以先看 **[KubeJS 新手教程](docs/wiki/KubeJS-Beginner-Tutorial.md)**，它配套了可直接复制的 [商人示例脚本](examples/kubejs/server_scripts/beginner_merchant.js)。1.1.0 起推荐 **[KubeJS 声明式语法](docs/wiki/KubeJS-Declarative-Syntax.md)**：用一个剧本式对象描述整个对话；1.0.0 的链式 Builder 仍完整兼容，完整参考保留在 **[KubeJS 脚本语法指南](docs/wiki/KubeJS-Scripting.md)**。全部文档入口见 [Wiki 首页](docs/wiki/Home.md)。
 
-### 最小示例
+### 1.1.0 声明式语法（推荐）
 
-把脚本放入 `kubejs/server_scripts/`（例如 `ringclouddialog_dialogs.js`），重启服务器或执行 `/reload`。仓库中也附有一份可直接复制的示例：[examples/kubejs/server_scripts/ringclouddialog_dialogs.js](examples/kubejs/server_scripts/ringclouddialog_dialogs.js)。
+新写法把对话元数据、起始条目和所有条目交给 `event.create(对话ID, 起始条目ID, 定义对象)`。下面的脚本注册 ID 为 `rcd_intro` 的对话：
+
+```js
+DialogEvents.registry(event => {
+  event.create('rcd_intro', 'welcome', {
+    title: '新的开始',
+    description: '使用 RingCloudDialog 1.1.0 声明式语法',
+    allowClose: true,
+    entries: {
+      welcome: {
+        speaker: Text.gold('向导'),
+        text: '你好，@i！准备好出发了吗？',
+        next: 'ask',
+        portrait: { path: 'leaf.png', position: 'LEFT', brightness: 0.9, animation: 'FADE_IN', size: 1.25 },
+        background: { path: 'background.png', renderOption: 'FILL', animation: 'FADE_IN' },
+        audio: 'hello',
+        displayItem: ['minecraft:diamond', 2],
+        command: 'say rcd_intro_read'
+      },
+      ask: {
+        text: '要看看前方的路吗？',
+        options: [
+          { text: '出发', next: 'accept', command: 'say rcd_accept' },
+          { text: '先休息', next: 'rest', visibilityCommand: 'execute if entity @s[tag=rcd_rest] run return 1' }
+        ]
+      },
+      accept: { speaker: '向导', text: '那就走吧！', endDialog: true },
+      rest: { speaker: '向导', text: '休息好了再出发。', endDialog: true }
+    }
+  });
+});
+```
+
+常用字段与 1.0.0 Builder 方法一一对应，但写法更紧凑：
+
+| 1.0.0 Builder | 1.1.0 声明式字段 | 说明 |
+| --- | --- | --- |
+| `.title(...)` / `.description(...)` / `.allowClose(...)` | `title` / `description` / `allowClose` | 对话元数据；`allowClose` 默认 `false` |
+| `.addEntry(id)` 后的 `.text(...)` / `.speaker(...)` | `entries.<id>.text` / `speaker` | 支持普通字符串或 `Text.*` 组件；`@i` 替换为玩家名 |
+| `.next(id)` / `.endDialog()` / `.allowSkip()` | `next` / `endDialog`（别名 `end`） / `allowSkip` | `endDialog` 默认 `false`；`allowSkip` 默认 `true` |
+| `.audio(...)` / `.visibilityCommand(...)` / `.command(...)` | `audio` / `visibilityCommand` / `command`（或 `commands` 数组） | 命令不要写开头的 `/` |
+| `.option(text, targetId)` | `options: [{ text, next, command, visibilityCommand }]` | 支持 `target` 作为 `next` 的别名；单个选项可写 `option` |
+| `.portrait(path, position, brightness, animation, size)` | `portrait` / `portraits: [{ path, position, brightness, animation, size }]` | 也支持字符串或位置数组，如 `['leaf.png', 'LEFT', 0.9, 'FADE_IN', 1.25]` |
+| `.background(path, renderOption, animation)` | `background`（或 `backgroundImage`） | 对象字段 `path` / `renderOption` / `animation`，也支持 `['background.png', 'FILL', 'FADE_IN']` |
+| `.displayItem(itemId, count, nbt)` | `displayItem` / `displayItems: [{ item, count, nbt }]` | 也支持 `'minecraft:diamond'`、`['minecraft:diamond', 2]` |
+
+字段名区分大小写；默认值、枚举（大小写不敏感）、文本占位符与命令执行规则都与 1.0.0 Builder 相同。`event.create(...)` 返回的仍是 `DialogSequenceBuilder`，可以在后面继续调用 `.title()`、`.addEntry()` 等旧方法混合补充。完整字段表、别名与排错示例见 **[KubeJS 声明式语法（1.1.0）](docs/wiki/KubeJS-Declarative-Syntax.md)**，可复制的示例脚本见 [ringclouddialog_dialogs.js](examples/kubejs/server_scripts/ringclouddialog_dialogs.js)。
+
+### 1.0.0 链式 Builder（旧语法，仍兼容）
+
+把脚本放入 `kubejs/server_scripts/`（例如 `ringclouddialog_legacy_builder.js`），重启服务器或执行 `/reload`。仓库中也附有一份可直接复制的 1.0.0 语法示例：[examples/kubejs/server_scripts/ringclouddialog_legacy_builder.js](examples/kubejs/server_scripts/ringclouddialog_legacy_builder.js)。
 
 ```js
 DialogEvents.registry(event => {
@@ -250,7 +301,7 @@ DialogEvents.registry(event => {
 
 注册后，可用 `/dialog show kjs_welcome` 展示（需要 OP 权限等级 2），`/dialog list` 中也会出现该 ID。脚本对话会自动同步给在线玩家；新加入的玩家通过登录同步获得。
 
-### Builder 速查
+### 1.0.0 Builder 速查（仍兼容）
 
 `event.create(id)` 返回对话 Builder，`addEntry(id)` 返回条目 Builder；后两者都支持链式调用。
 

@@ -6,7 +6,9 @@
 
 本教程的写法参考了 MC百科上的 [《KubeJS6 面向新手的配方魔改教程》](https://www.mcmod.cn/post/3160.html)：先说“要做什么”，再给出能直接复制的代码，最后解释每一行。那篇教程讲的是 KubeJS 本体和配方修改，**本页讲的是 RCD 的 `DialogEvents`**。如果你已经看过那篇教程，可以把这里的脚本看成同一个思路换了一个事件名。需要速查完整参数或查报错时，再翻 [KubeJS 脚本对话参考](KubeJS-Scripting.md)。
 
-本文对应当前版本 **RingCloudDialog 1.0.0-1.21.1**，使用 KubeJS `2101.7.2`。
+本文对应当前版本 **RingCloudDialog 1.1.0-1.21.1**，使用 KubeJS `2101.7.2`。
+
+> **1.1.0 更新提示：** 本教程正文沿用 1.0.0 引入的链式 Builder 写法，它在 1.1.0 中**仍然完整可用**，所以教程中的代码不需要修改。1.1.0 还新增了更简洁的**声明式语法**（`event.create(对话ID, 起始条目ID, { entries: { ... } })`），适合像写剧本一样一次描述整个对话；想直接学新写法请看 [KubeJS 声明式语法](KubeJS-Declarative-Syntax.md)。两种语法可以在同一个 `DialogEvents.registry` 中混用。
 
 ---
 
@@ -638,7 +640,7 @@ dialog.addEntry('merchant_greeting') // 条目 ID
 - [流程、条件与命令执行](Flow-and-Conditions.md)：`.next`、`endDialog`、可见性命令和“命令由谁执行”的完整规则。
 - [外观与动画](Appearance-and-Animation.md) · [资源与音频](Audio-and-Assets.md)：立绘、背景、图片和音频的全部细节。
 - [操作与界面交互](Controls-and-History.md)：空格、点击、Ctrl 跳过、ESC、自动播放与历史记录。
-- [完整示例脚本](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js) · [本教程商人示例](../../examples/kubejs/server_scripts/beginner_merchant.js)
+- [本教程同款 1.0.0 Builder 示例](../../examples/kubejs/server_scripts/ringclouddialog_legacy_builder.js) · [1.1.0 声明式示例](../../examples/kubejs/server_scripts/ringclouddialog_dialogs.js) · [本教程商人示例](../../examples/kubejs/server_scripts/beginner_merchant.js)
 - [Wiki 首页](Home.md) · [常见问题与排错](FAQ-and-Troubleshooting.md)
 
 > 写作参考说明：本教程的行文顺序（先讲概念与准备，再从最小示例逐步扩展到分支、循环和排错）参考了 aeddddd 发表在 MC百科的 [《KubeJS6 面向新手的配方魔改教程》](https://www.mcmod.cn/post/3160.html)。该文是 KubeJS 本体与配方修改教程；本页所有 API、代码和示例均为 RingCloudDialog 的 `DialogEvents` 对话脚本而写。

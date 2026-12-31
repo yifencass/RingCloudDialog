@@ -6,7 +6,7 @@
 
 ### `/dialog` 提示未知或不完整命令
 
-- 确认客户端与服务端都安装了 **RingCloudDialog 1.0.0-1.21.1**，并使用 Minecraft 1.21.1 + NeoForge 21.1 系列；在单人世界还需要开启作弊或拥有 OP。
+- 确认客户端与服务端都安装了 **RingCloudDialog 1.1.0-1.21.1**，并使用 Minecraft 1.21.1 + NeoForge 21.1 系列；在单人世界还需要开启作弊或拥有 OP。
 - 所有 `/dialog` 子命令需要权限等级 2。普通玩家看到“没有权限”是正常行为。
 - `/dialog show` 必须由玩家执行；从控制台或命令方块显示给别人的写法是 `/dialog <实体> show <玩家> <对话ID>`，见[命令参考](Commands.md)。
 

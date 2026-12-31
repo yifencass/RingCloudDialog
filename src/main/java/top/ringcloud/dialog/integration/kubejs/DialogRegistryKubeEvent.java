@@ -28,6 +28,37 @@ public final class DialogRegistryKubeEvent implements KubeEvent {
     }
 
     /**
+     * Declarative RingCloudDialog 1.1.0 syntax. The dialog ID, its starting entry ID and a
+     * JavaScript object describing the dialog are passed together, for example:
+     *
+     * <pre>{@code
+     * event.create('greeting', 'start', {
+     *     title: 'Hello',
+     *     allowClose: true,
+     *     entries: {
+     *         start: { speaker: 'Guide', text: 'Hello, @i!', next: 'end' },
+     *         end: { text: 'See you.', endDialog: true }
+     *     }
+     * });
+     * }</pre>
+     *
+     * <p>The definition is converted into the same builders used by
+     * {@link #create(String)}, so both syntaxes may be mixed freely in one registry event.
+     * The returned builder can still be adjusted with 1.0.0 methods if needed.</p>
+     */
+    public DialogSequenceBuilder create(String id, String startEntryId, Object definition) {
+        String checkedId = DialogText.requireNonBlank(id, "Dialog ID");
+        if (this.builders.containsKey(checkedId)) {
+            throw new IllegalArgumentException("KubeJS dialog '" + checkedId + "' is already registered in this DialogEvents.registry event.");
+        }
+        String checkedStartId = DialogText.requireNonBlank(startEntryId, "Start entry ID");
+        DialogSequenceBuilder builder = new DialogSequenceBuilder(checkedId);
+        DialogDefinitionReader.apply(builder, checkedStartId, definition);
+        this.builders.put(checkedId, builder);
+        return builder;
+    }
+
+    /**
      * Builds every registered dialogue. Invalid individual dialogues are logged and skipped so
      * that one script mistake does not discard all valid script dialogues.
      */
